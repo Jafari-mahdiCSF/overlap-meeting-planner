@@ -6,6 +6,8 @@ Overlap is a time zone meeting planner for remote teams. Add your teammates, com
 
 **Live:** [mahdijafari.online/projects/overlap](https://mahdijafari.online/projects/overlap/)
 
+![Screenshot](docs/screenshot.webp)
+
 ## Features
 
 - Teammate cards with live local clocks, UTC offsets and editable working hours
@@ -15,9 +17,15 @@ Overlap is a time zone meeting planner for remote teams. Add your teammates, com
 - Calendar invite export (`.ics`) and shareable team links stored in the URL
 - Keyboard accessible, light and dark themes, state saved to `localStorage`
 
-## How it works
+## Why I built it
 
-All time zone maths uses the built-in `Intl.DateTimeFormat` API with IANA zone names, so daylight saving changes are always handled correctly without a date library. The core logic lives in [`src/lib/timezone.ts`](src/lib/timezone.ts) and is covered by unit tests.
+Scheduling calls across Almaty, Europe and the US kept turning into a spreadsheet of offsets. I wanted one screen that shows everyone's day side by side and just tells me which hour is fair.
+
+## Key decisions
+
+- **No date library.** All time zone maths uses the built-in `Intl.DateTimeFormat` API with IANA zone names, so daylight saving changes are handled correctly by the browser. The core logic lives in [`src/lib/timezone.ts`](src/lib/timezone.ts) and is covered by unit tests.
+- **No backend.** The team is saved to `localStorage` and encoded in the URL, so sharing a link shares the whole setup, with no accounts and nothing to host.
+- **Standard invites.** Meetings export as `.ics` files, which every calendar app can import.
 
 ## Tech
 
